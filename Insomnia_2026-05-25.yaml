@@ -1,0 +1,255 @@
+type: collection.insomnia.rest/5.0
+name: My first collection
+meta:
+  id: wrk_829dc207e7a94e3b98e956e1ba4d83d7
+  created: 1778300122963
+  modified: 1778300122963
+  description: ""
+collection:
+  - name: Labo02
+    meta:
+      id: fld_58879bf5b8514b4b9b68db873a1a6708
+      created: 1778301161020
+      modified: 1779760023380
+      sortKey: -1778301161020
+      description: ""
+  - name: parcial02
+    meta:
+      id: fld_8c0b23206d7a446c8f1201652bca0989
+      created: 1779757170430
+      modified: 1779761570236
+      sortKey: -1779757170431
+      description: ""
+    children:
+      - url: http://localhost:3000/providers
+        name: New provider
+        meta:
+          id: req_ea12c36f30254f81b86040777e787509
+          created: 1779757178621
+          modified: 1779761420091
+          isPrivate: false
+          description: ""
+          sortKey: -1779757178622
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Elias ",
+              "type": "POCION"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/providers/7
+        name: Get by id
+        meta:
+          id: req_e6117a6f70984f57921ce1f85787459b
+          created: 1779757206988
+          modified: 1779761393571
+          isPrivate: false
+          description: ""
+          sortKey: -1779757206988
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/providers/1
+        name: Actualizar dato proveedor
+        meta:
+          id: req_cb523ab082884da4981306e3a8ecc9ce
+          created: 1779757226124
+          modified: 1779760670398
+          isPrivate: false
+          description: ""
+          sortKey: -1779757226124
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Gremio Alquimistas del Bosque Profundo",
+              "type": "POCION",
+              "active": false
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/providers/5
+        name: Detele proveedor
+        meta:
+          id: req_a0658b61431744da8ddd8a67bb1d9f29
+          created: 1779757247064
+          modified: 1779760838737
+          isPrivate: false
+          description: ""
+          sortKey: -1779757247064
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/artefacts
+        name: Crete articulo
+        meta:
+          id: req_082ea82a460c49508dcad620484f01d3
+          created: 1779757262261
+          modified: 1779761444909
+          isPrivate: false
+          description: ""
+          sortKey: -1779757262261
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Espada Llameante",
+              "type": "POCION",
+              "price": 1200.5,
+              "providerId": 6
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: ""
+        name: List article
+        meta:
+          id: req_abcd61339e444609a29a774322f0ba8b
+          created: 1779757287812
+          modified: 1779757300089
+          isPrivate: false
+          description: ""
+          sortKey: -1779757287812
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: ""
+        name: Get articleby id
+        meta:
+          id: req_e97ecc28e8d941089ee196e03be2afc2
+          created: 1779757302717
+          modified: 1779757319858
+          isPrivate: false
+          description: ""
+          sortKey: -1779757302717
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: ""
+        name: Actualizar articulo
+        meta:
+          id: req_8c4a7f704ca34e6c8c229ecd7c3adb86
+          created: 1779757324237
+          modified: 1779757342383
+          isPrivate: false
+          description: ""
+          sortKey: -1779757324237
+        method: PUT
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: ""
+        name: Eliminar articulo
+        meta:
+          id: req_7f884bd2862949a0a916091dae4f908a
+          created: 1779757344579
+          modified: 1779757357583
+          isPrivate: false
+          description: ""
+          sortKey: -1779757344579
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.2.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_cf8da054df44376fbcba699bd628b7b04f339790
+    created: 1778300122994
+    modified: 1778300122994
+environments:
+  name: Base Environment
+  meta:
+    id: env_cf8da054df44376fbcba699bd628b7b04f339790
+    created: 1778300122989
+    modified: 1778300122989
+    isPrivate: false
