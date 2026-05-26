@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: Parcial2
+  datasource:
+    url: jdbc:postgresql://localhost:5432/magic_wand
+    username: postgres
+    password: carlosmau
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 3000
+  error:
+    include-message: always
+    include-binding-errors: always

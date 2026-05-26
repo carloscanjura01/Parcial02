@@ -1,0 +1,196 @@
+### ==========================================================
+### The Magic Wand - Colección de pruebas
+### ==========================================================
+
+@host = http://localhost:8080
+
+### -----------------------------------------------------------
+### PROVIDERS
+### -----------------------------------------------------------
+
+### Crear proveedor de pociones (201)
+POST {{host}}/providers
+Content-Type: application/json
+
+{
+  "name": "Gremio Alquimistas del Bosque",
+  "type": "POCION"
+}
+
+### Crear proveedor de armas (201)
+POST {{host}}/providers
+Content-Type: application/json
+
+{
+  "name": "Herreros del Norte",
+  "type": "ARMA"
+}
+
+### Crear proveedor de armaduras (201)
+POST {{host}}/providers
+Content-Type: application/json
+
+{
+  "name": "Casa Eldoran",
+  "type": "ARMADURA"
+}
+
+### Crear proveedor con nombre duplicado (409)
+POST {{host}}/providers
+Content-Type: application/json
+
+{
+  "name": "gremio alquimistas del bosque",
+  "type": "POCION"
+}
+
+### Crear proveedor sin nombre (400)
+POST {{host}}/providers
+Content-Type: application/json
+
+{
+  "type": "ARMA"
+}
+
+### Obtener proveedor por id (200)
+GET {{host}}/providers/1
+
+### Obtener proveedor inexistente (404)
+GET {{host}}/providers/9999
+
+### Actualizar proveedor: cambiar nombre y desactivarlo (200)
+PUT {{host}}/providers/1
+Content-Type: application/json
+
+{
+  "name": "Gremio Alquimistas del Bosque Profundo",
+  "type": "POCION",
+  "active": false
+}
+
+### Eliminar proveedor sin artículos (204)
+DELETE {{host}}/providers/3
+
+### -----------------------------------------------------------
+### ARTEFACTS
+### -----------------------------------------------------------
+
+### Crear poción (201)
+POST {{host}}/artefacts
+Content-Type: application/json
+
+{
+  "name": "Pocion de Curacion Mayor",
+  "type": "POCION",
+  "price": 150.00,
+  "providerId": 1
+}
+
+### Crear arma (201)
+POST {{host}}/artefacts
+Content-Type: application/json
+
+{
+  "name": "Espada Llameante",
+  "type": "ARMA",
+  "price": 1200.50,
+  "providerId": 2
+}
+
+### Crear artículo con nombre duplicado, distinto case (409)
+POST {{host}}/artefacts
+Content-Type: application/json
+
+{
+  "name": "ESPADA LLAMEANTE",
+  "type": "ARMA",
+  "price": 999.00,
+  "providerId": 2
+}
+
+### Crear artículo con tipo distinto al del proveedor (422)
+POST {{host}}/artefacts
+Content-Type: application/json
+
+{
+  "name": "Espada Maldita",
+  "type": "ARMA",
+  "price": 500.00,
+  "providerId": 1
+}
+
+### Crear artículo con proveedor inexistente (404)
+POST {{host}}/artefacts
+Content-Type: application/json
+
+{
+  "name": "Daga Sombria",
+  "type": "ARMA",
+  "price": 300.00,
+  "providerId": 9999
+}
+
+### Crear artículo con precio cero (400)
+POST {{host}}/artefacts
+Content-Type: application/json
+
+{
+  "name": "Cualquier cosa",
+  "type": "ARMA",
+  "price": 0,
+  "providerId": 2
+}
+
+### Crear artículo con proveedor inactivo (422)
+### NOTA: primero ejecutar el PUT que desactiva el proveedor 1
+POST {{host}}/artefacts
+Content-Type: application/json
+
+{
+  "name": "Pocion Maldita",
+  "type": "POCION",
+  "price": 80.00,
+  "providerId": 1
+}
+
+### Listar todos los artículos
+GET {{host}}/artefacts
+
+### Listar artículos por categoría
+GET {{host}}/artefacts?category=ARMA
+
+### Listar artículos por proveedor
+GET {{host}}/artefacts?provider=2
+
+### Listar artículos con precio máximo
+GET {{host}}/artefacts?maxPrice=500
+
+### Listar con combinación de filtros
+GET {{host}}/artefacts?category=POCION&provider=1&maxPrice=200
+
+### Obtener artículo por id (incluye datos del proveedor)
+GET {{host}}/artefacts/1
+
+### Obtener artículo inexistente (404)
+GET {{host}}/artefacts/9999
+
+### Actualizar artículo (200)
+PUT {{host}}/artefacts/1
+Content-Type: application/json
+
+{
+  "name": "Pocion de Curacion Suprema",
+  "type": "POCION",
+  "price": 250.00,
+  "providerId": 1
+}
+
+### Eliminar artículo (204)
+DELETE {{host}}/artefacts/1
+
+### -----------------------------------------------------------
+### REGLAS DE ELIMINACIÓN
+### -----------------------------------------------------------
+
+### Intentar eliminar proveedor con artículos (409)
+DELETE {{host}}/providers/2
